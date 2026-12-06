@@ -140,21 +140,6 @@
             });
         return out;
     }
-    function slug(s) {
-        return (
-            (s || "tela")
-                .normalize("NFD")
-                .replace(/[̀-ͯ]/g, "")
-                .toLowerCase()
-                .replace(/[^a-z0-9]+/g, "-")
-                .replace(/^-+|-+$/g, "") || "tela"
-        );
-    }
-    function qualTag(q) {
-        return /orig/i.test(q)
-            ? "ORG"
-            : q.replace(/\s+/g, "").slice(0, 4).toUpperCase();
-    }
     function sub(t, d) {
         return t
             .replace(/\{modelo\}/gi, d.modelo)
@@ -509,15 +494,6 @@
 
         ctx.textAlign = "left";
         ctx.textBaseline = "alphabetic";
-        if (d.loja) {
-            ctx.fillStyle = A;
-            ctx.fillRect(70, 72, 8, 40);
-            ctx.fillStyle = "#ffffff";
-            ctx.font = `700 30px ${BODY}`;
-            setLS(ctx, "4px");
-            ctx.fillText(d.loja.toUpperCase().slice(0, 26), 94, 102);
-            setLS(ctx, "0px");
-        }
         let y = 300;
         ctx.fillStyle = A;
         ctx.font = `700 36px ${DISPLAY}`;
@@ -576,7 +552,6 @@
             y += 58;
         });
         ctx.textBaseline = "alphabetic";
-        watermark(ctx, "br");
     }
 
     /* ---------- cena 2: frente e traseira ---------- */
@@ -978,7 +953,7 @@
         ctx.fillStyle = rgba("#ffffff", 0.65);
         ctx.font = `600 28px ${BODY}`;
         ctx.fillText(
-            (d.marca ? d.marca + " · " : "") + "Tela " + d.qual.toLowerCase(),
+            (d.marca ? d.marca + " · " : "") + d.qual.toLowerCase(),
             70,
             150 + ts * 0.8 + 46,
         );
