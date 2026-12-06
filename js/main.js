@@ -851,7 +851,6 @@
         ctx.font = `800 ${fs}px ${DISPLAY}`;
         ctx.fillText(d.modelo, 1150, 340);
         ctx.restore();
-        const tag = qualTag(d.qual);
         ctx.font = `700 40px ${DISPLAY}`;
         setLS(ctx, "4px");
         const tw = ctx.measureText(tag).width + 56;
