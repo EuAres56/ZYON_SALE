@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Gerador de Anúncios ML</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/styles.css" />
+    </head>
+    <body>
+        <header class="top">
+            <h1>
+                Gerador de anúncios
+                <small>5 imagens 1:1 para o Mercado Livre</small>
+            </h1>
+            <div class="actions">
+                <select id="fmt" aria-label="Formato">
+                    <option value="png">PNG</option>
+                    <option value="jpg">JPG</option>
+                </select>
+                <select id="size" aria-label="Tamanho">
+                    <option value="1000">1000 × 1000</option>
+                    <option value="1200" selected>1200 × 1200</option>
+                    <option value="1600">1600 × 1600</option>
+                </select>
+                <button id="dlAll" class="primary">Baixar as 5 (.zip)</button>
+            </div>
+        </header>
+
+        <main class="layout">
+            <aside class="panel">
+                <section class="sec">
+                    <h2>Capa de outra marca (opcional)</h2>
+                    <input
+                        type="file"
+                        id="coverFile"
+                        accept="image/png,image/webp"
+                        aria-label="Imagem de capa de outra marca"
+                    />
+                    <p class="hint">
+                        PNG ou WebP com fundo transparente, com a tela e a caixa
+                        da marca. Vazio: a capa usa a foto da frente da tela.
+                        Preenchido: esta imagem entra no lugar dela, sobre o
+                        fundo da capa.
+                    </p>
+                    <div class="sl">
+                        <span>Tamanho</span
+                        ><input
+                            type="range"
+                            class="hsl"
+                            id="cover_s"
+                            min="30"
+                            max="200"
+                            step="1"
+                            value="100"
+                        /><output id="cover_s_o">100%</output>
+                    </div>
+                    <div class="sl">
+                        <span>Rotação</span
+                        ><input
+                            type="range"
+                            class="hsl"
+                            id="cover_r"
+                            min="-30"
+                            max="30"
+                            step="1"
+                            value="0"
+                        /><output id="cover_r_o">0°</output>
+                    </div>
+                    <div class="btns">
+                        <button class="sm" id="coverReset" hidden>
+                            Remover imagem da capa
+                        </button>
+                    </div>
+                </section>
+
+                <section class="sec">
+                    <h2>1 · Fotos da peça</h2>
+                    <p class="hint" style="margin-top: 0">
+                        Fotos exatamente de frente. Ajuste o recorte até a peça
+                        preencher a área marcada. Enquanto não enviar, o gerador
+                        usa peças de exemplo.
+                    </p>
+                    <div id="cards"></div>
+                </section>
+
+                <section class="sec">
+                    <h2>2 · Dados da peça</h2>
+                    <div class="row">
+                        <div>
+                            <label for="modelo">Modelo</label
+                            ><input type="text" id="modelo" value="C75 4G" />
+                        </div>
+                        <div>
+                            <label for="marca">Marca</label
+                            ><input
+                                type="text"
+                                id="marca"
+                                placeholder="Ex.: Realme"
+                            />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div>
+                            <label for="qual">Qualidade</label
+                            ><input type="text" id="qual" value="Original" />
+                        </div>
+                        <div>
+                            <label for="codigo">Código da peça</label
+                            ><input
+                                type="text"
+                                id="codigo"
+                                placeholder="Opcional"
+                            />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div>
+                            <label for="cond">Condição</label>
+                            <select id="cond">
+                                <option>Nova</option>
+                                <option>Seminova, retirada de aparelho</option>
+                                <option>Usada, com detalhes</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="moldura">Aro</label>
+                            <select id="moldura">
+                                <option>Com aro</option>
+                                <option>Sem aro</option>
+                                <option>Não aplicável</option>
+                            </select>
+                        </div>
+                    </div>
+                    <label for="garantia">Garantia</label
+                    ><input type="text" id="garantia" value="90 dias" />
+                    <label>Danos na peça</label>
+                    <div class="checks" id="danos">
+                        <label
+                            ><input
+                                type="checkbox"
+                                class="dano"
+                                value="Riscos leves no vidro"
+                            />
+                            Riscos leves no vidro</label
+                        >
+                        <label
+                            ><input
+                                type="checkbox"
+                                class="dano"
+                                value="Riscos profundos no vidro"
+                            />
+                            Riscos profundos no vidro</label
+                        >
+                        <label
+                            ><input
+                                type="checkbox"
+                                class="dano"
+                                value="Vidro trincado"
+                            />
+                            Vidro trincado</label
+                        >
+                        <label
+                            ><input
+                                type="checkbox"
+                                class="dano"
+                                value="Manchas ou mura no display"
+                            />
+                            Manchas ou mura no display</label
+                        >
+                        <label
+                            ><input
+                                type="checkbox"
+                                class="dano"
+                                value="Linhas ou pixels mortos"
+                            />
+                            Linhas ou pixels mortos</label
+                        >
+                        <label
+                            ><input
+                                type="checkbox"
+                                class="dano"
+                                value="Touch com falha"
+                            />
+                            Touch com falha</label
+                        >
+                        <label
+                            ><input
+                                type="checkbox"
+                                class="dano"
+                                value="Marcas de uso na moldura"
+                            />
+                            Marcas de uso na moldura</label
+                        >
+                    </div>
+                    <label for="outros"
+                        >Outras observações sobre o estado</label
+                    >
+                    <textarea
+                        id="outros"
+                        placeholder="Ex.: pequena marca no canto superior esquerdo"
+                    ></textarea>
+                    <p class="hint">
+                        Sem nenhum dano marcado, a imagem 3 mostra “Nenhum dano
+                        aparente”.
+                    </p>
+                </section>
+
+                <section class="sec">
+                    <h2>3 · Marca, destaques e mão</h2>
+                    <label for="loja">Nome da loja</label
+                    ><input type="text" id="loja" value="Zyon" />
+                    <p class="hint">
+                        A marca d’água usa o arquivo assets/images/logo.png.
+                    </p>
+                    <div class="row">
+                        <div>
+                            <label for="accent">Cor principal</label
+                            ><input type="color" id="accent" value="#ffdd00" />
+                        </div>
+                        <div>
+                            <label for="dark">Cor escura</label
+                            ><input type="color" id="dark" value="#101010" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div>
+                            <label for="support">Cor de apoio</label
+                            ><input type="color" id="support" value="#071819" />
+                        </div>
+                        <div>
+                            <label for="mist">Cor clara</label
+                            ><input type="color" id="mist" value="#ededed" />
+                        </div>
+                    </div>
+                    <label for="destaques"
+                        >Destaques da capa (um por linha, até 4)</label
+                    >
+                    <textarea id="destaques">
+Pronta entrega
+Testada antes do envio
+Envio rápido e seguro</textarea
+                    >
+                    <label>Mão do mockup (imagem 4)</label>
+                    <div class="sl">
+                        <span>Tamanho</span
+                        ><input
+                            type="range"
+                            class="hsl"
+                            id="hand_s"
+                            min="40"
+                            max="200"
+                            step="1"
+                            value="114"
+                        /><output id="hand_s_o">114%</output>
+                    </div>
+                    <div class="sl">
+                        <span>Rotação</span
+                        ><input
+                            type="range"
+                            class="hsl"
+                            id="hand_r"
+                            min="-45"
+                            max="45"
+                            step="1"
+                            value="11"
+                        /><output id="hand_r_o">11°</output>
+                    </div>
+                    <div class="sl">
+                        <span>Horizontal</span
+                        ><input
+                            type="range"
+                            class="hsl"
+                            id="hand_x"
+                            min="-400"
+                            max="400"
+                            step="2"
+                            value="32"
+                        /><output id="hand_x_o">32</output>
+                    </div>
+                    <div class="sl">
+                        <span>Vertical</span
+                        ><input
+                            type="range"
+                            class="hsl"
+                            id="hand_y"
+                            min="-400"
+                            max="400"
+                            step="2"
+                            value="-66"
+                        /><output id="hand_y_o">-66</output>
+                    </div>
+                    <div class="btns">
+                        <button class="sm" id="handReset">Resetar mão</button>
+                    </div>
+                    <p class="hint">
+                        A rotação gira em volta dos dedos que seguram a tela.
+                        Arquivos usados: assets/images/mao_1.png (atrás da tela)
+                        e mao_2.png (por cima).
+                    </p>
+                </section>
+
+                <section class="sec">
+                    <h2>4 · Textos do informativo (imagem 5)</h2>
+                    <label for="t_compat">Compatibilidade</label>
+                    <textarea id="t_compat">
+Compatível com {modelo}. Confira o código do modelo no seu aparelho antes de comprar.</textarea
+                    >
+                    <label for="t_conteudo">Conteúdo da embalagem</label>
+                    <textarea id="t_conteudo">
+1 tela completa (display e touch). Ferramentas e película não acompanham.</textarea
+                    >
+                    <label for="t_garantia">Garantia</label>
+                    <textarea id="t_garantia">
+Garantia de {garantia} contra defeitos de funcionamento. Não cobre mau uso nem instalação incorreta.</textarea
+                    >
+                    <label for="t_instal">Instalação</label>
+                    <textarea id="t_instal">
+Recomendamos a instalação por um técnico qualificado para evitar danos à peça e ao aparelho.</textarea
+                    >
+                    <label for="t_obs">Observações</label>
+                    <textarea id="t_obs" style="min-height: 96px">
+Texto genérico para ajustar depois. As imagens são da peça que será enviada. Tire suas dúvidas antes de comprar e confira as fotos do anúncio para avaliar o estado da peça.</textarea
+                    >
+                </section>
+            </aside>
+
+            <section>
+                <p class="note warn" id="taintNote" hidden>
+                    Para baixar as imagens, abra o projeto por um servidor local
+                    (extensão Live Server do VS Code). Abrindo o index.html
+                    direto do disco, o navegador bloqueia a exportação por
+                    segurança.
+                </p>
+                <p class="note warn" id="missNote" hidden></p>
+                <p class="note" id="demoNote">
+                    Usando peças de exemplo. Envie a foto da frente e da
+                    traseira para gerar as imagens reais.
+                </p>
+                <div class="previews" id="previews"></div>
+            </section>
+        </main>
+
+        <script src="js/main.js"></script>
+    </body>
+</html>
