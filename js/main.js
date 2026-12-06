@@ -1016,13 +1016,7 @@
                 t = ln.replace(/\s*\S*$/, "") + "…";
             ctx.fillText(t, cx0 + 28, oy + 90 + i * 33);
         });
-        if (d.loja) {
-            ctx.fillStyle = rgba("#ffffff", 0.7);
-            ctx.font = `600 24px ${BODY}`;
-            setLS(ctx, "3px");
-            ctx.fillText(d.loja.toUpperCase().slice(0, 26), 70, W - 60);
-            setLS(ctx, "0px");
-        }
+
         watermark(ctx, "br");
     }
 
