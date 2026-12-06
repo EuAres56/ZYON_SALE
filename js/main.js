@@ -155,6 +155,17 @@
         };
     }
 
+    function slug(str) {
+        return (
+            String(str || "peca")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-+|-+$/g, "") || "peca"
+        );
+    }
+
     /* ---------- peças (recorte das fotos) ---------- */
     function makePiece(side) {
         const s = state[side],
@@ -851,18 +862,6 @@
         ctx.font = `800 ${fs}px ${DISPLAY}`;
         ctx.fillText(d.modelo, 1150, 340);
         ctx.restore();
-        ctx.font = `700 40px ${DISPLAY}`;
-        setLS(ctx, "4px");
-        const tw = ctx.measureText(tag).width + 56;
-        rr(ctx, W - 40 - tw, W - 40 - 64, tw, 64, 12);
-        ctx.fillStyle = d.accent;
-        ctx.fill();
-        ctx.fillStyle = onColor(d.accent);
-        ctx.textAlign = "left";
-        ctx.textBaseline = "middle";
-        ctx.fillText(tag, W - 40 - tw + 28, W - 40 - 30);
-        setLS(ctx, "0px");
-        ctx.textBaseline = "alphabetic";
         watermark(ctx, "bl");
     }
 
