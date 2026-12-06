@@ -398,6 +398,7 @@
             support: $("support").value,
             mist: $("mist").value,
             cover: { s: +$("cover_s").value, rot: +$("cover_r").value },
+            grad5_r: +$("grad5_r").value,
             hand: {
                 s: +$("hand_s").value,
                 rot: +$("hand_r").value,
@@ -932,7 +933,11 @@
             onA = onColor(A);
         ctx.fillStyle = D;
         ctx.fillRect(0, 0, W, W);
-        let g = ctx.createRadialGradient(1100, 80, 0, 1100, 80, 900);
+        const rad = ((d.grad5_r ?? 45) * Math.PI) / 180;
+        const dist = 590;
+        const gx = W / 2 + Math.cos(rad) * dist;
+        const gy = W / 2 + Math.sin(rad) * dist;
+        let g = ctx.createRadialGradient(gx, gy, 0, gx, gy, 920);
         g.addColorStop(0, rgba(d.support, 1));
         g.addColorStop(1, rgba(d.support, 0));
         ctx.fillStyle = g;
@@ -953,7 +958,7 @@
         ctx.fillStyle = rgba("#ffffff", 0.65);
         ctx.font = `600 28px ${BODY}`;
         ctx.fillText(
-            (d.marca ? d.marca + " · " : "") + d.qual.toLowerCase(),
+            (d.marca ? d.marca + " · " : "") + "Tela " + d.qual.toLowerCase(),
             70,
             150 + ts * 0.8 + 46,
         );
@@ -1016,7 +1021,6 @@
                 t = ln.replace(/\s*\S*$/, "") + "…";
             ctx.fillText(t, cx0 + 28, oy + 90 + i * 33);
         });
-
         watermark(ctx, "br");
     }
 
@@ -1482,6 +1486,7 @@
             ["hand_y", ""],
             ["cover_s", "%"],
             ["cover_r", "°"],
+            ["grad5_r", "°"],
         ].forEach(([id, u]) => {
             $(id + "_o").textContent = $(id).value + u;
         });
@@ -1495,6 +1500,7 @@
         "hand_y",
         "cover_s",
         "cover_r",
+        "grad5_r",
         "support",
         "mist",
         "modelo",
