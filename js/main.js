@@ -359,7 +359,8 @@
         return (defLogoC = c);
     }
     function watermark(ctx, corner) {
-        const lg = state.logo || defLogo();
+        // const lg = state.logo || defLogo();
+        const lg = state.logo || null;
         const ar =
             (lg.naturalWidth || lg.width) / (lg.naturalHeight || lg.height);
         let h = 58,
@@ -510,11 +511,7 @@
         ctx.fillStyle = A;
         ctx.font = `700 36px ${DISPLAY}`;
         setLS(ctx, "7px");
-        ctx.fillText(
-            d.marca ? "TELA " + d.marca.toUpperCase() : "TELA COMPLETA",
-            70,
-            y,
-        );
+        ctx.fillText(d.marca ? "TELA " + d.marca.toUpperCase() : "TELA", 70, y);
         setLS(ctx, "0px");
         y += 26;
         const t = layoutTitle(ctx, d.modelo, 540, 240, 90);
